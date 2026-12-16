@@ -16,5 +16,23 @@ import java.util.concurrent.atomic.AtomicInteger;
  * @author María Eugenia Martini
  */
 public class TaulerRegistre {
-    
+    private final Semaphore mutex = new Semaphore(1, true);
+
+    // AtomicInteger perquè el dashboard el llegeix sense agafar el mutex
+    private final AtomicInteger certificats = new AtomicInteger(0);
+
+    public void signarCertificat(int idRobot, int cotxe) throws InterruptedException {
+        mutex.acquire();
+        try {
+            System.out.println("  [Tauler] R" + idRobot + " signa el certificat del cotxe #" + cotxe);
+            Thread.sleep(ThreadLocalRandom.current().nextInt(150, 300)); // temps de signatura
+            certificats.incrementAndGet();
+        } finally {
+            mutex.release(); // sempre s'allibera, encara que hi hagi una interrupció
+        }
+    }
+
+    public int getCertificats() {
+        return certificats.get();
+    }
 }
