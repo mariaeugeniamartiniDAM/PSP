@@ -5,9 +5,16 @@
 package cyberassembly;
 
 /**
- *
+ * Estats pels quals passa un robot. Es mostren al dashboard.
+ * 
  * @author María Eugenia Martini
  */
-public class EstatRobot {
-    
+public enum EstatRobot {
+    ESPERANT_BATERIA,
+    ESPERANT_ESTACIO,
+    SOLDANT,
+    SIGNANT_CERTIFICAT,
+    PAUSAT_ALERTA,
+    ACABAT, 
+    INTERROMPUT
 }
